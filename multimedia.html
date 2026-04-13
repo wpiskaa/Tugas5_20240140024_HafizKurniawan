@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Multimedia Portfolio — Sebuah showcase kreatif karya video, audio, dan desain digital.">
+  <title>NeoVisuals — Multimedia Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #020617;
+      --bg-card: rgba(30, 41, 59, 0.7);
+      --bg-card-hover: rgba(51, 65, 85, 0.8);
+      --accent-primary: #38bdf8; /* Cyan soft */
+      --accent-secondary: #818cf8; /* Indigo soft */
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-color: rgba(148, 163, 184, 0.1);
+      --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-deep);
+      background-image: 
+        radial-gradient(circle at 20% 30%, rgba(56, 189, 248, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(129, 140, 248, 0.05) 0%, transparent 40%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── BACKGROUND ANIMATION ── */
+    .bg-blob {
+      position: fixed;
+      width: 400px;
+      height: 400px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      filter: blur(100px);
+      border-radius: 50%;
+      z-index: -1;
+      opacity: 0.1;
+      animation: float 20s infinite alternate;
+    }
+    @keyframes float {
+      0% { transform: translate(-10%, -10%) scale(1); }
+      100% { transform: translate(100%, 50%) scale(1.2); }
+    }
+
+    /* ── HEADER ── */
+    header {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: rgba(2, 6, 23, 0.8);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1.25rem 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(to right, var(--accent-primary), var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    nav { display: flex; gap: 1.5rem; }
+    nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+    nav a:hover { color: var(--text-primary); }
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent-primary);
+      transition: width 0.3s ease;
+    }
+    nav a:hover::after { width: 100%; }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 6rem 5% 4rem;
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      letter-spacing: -2px;
+    }
+    .hero span {
+       background: linear-gradient(to right, var(--accent-primary), var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin-bottom: 2.5rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ── WRAPPER ── */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 5% 5rem;
+    }
+
+    /* ── SECTION STYLE ── */
+    section { margin-bottom: 8rem; }
+    .section-head {
+      margin-bottom: 3rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .section-head h2 {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    .line { height: 1px; flex-grow: 1; background: var(--border-color); }
+
+    /* ── PROJECT CARDS ── */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 1.5rem;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.3s ease;
+      backdrop-filter: blur(8px);
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      background: var(--bg-card-hover);
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    /* ── VIDEO SECTION ── */
+    .video-container {
+      width: 100%;
+      aspect-ratio: 16/9;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--glass-shadow);
+      background: #000;
+    }
+    .video-container iframe, .video-container video {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ── AUDIO SECTION ── */
+    .audio-card {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .audio-item {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 1rem;
+      border-radius: 16px;
+    }
+    .audio-item i {
+      font-size: 2rem;
+      color: var(--accent-primary);
+    }
+    .audio-item audio { flex-grow: 1; height: 35px; }
+
+    /* ── GALLERY ── */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .gallery-item {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.1); }
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(2, 6, 23, 0.9), transparent);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 4rem 5% 2rem;
+      text-align: center;
+    }
+    .socials { display: flex; justify-content: center; gap: 2rem; margin-bottom: 2rem; }
+    .socials a { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+    .socials a:hover { color: var(--accent-primary); }
+    .copyright { font-size: 0.8rem; color: var(--text-secondary); opacity: 0.6; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      header { padding: 1rem 5%; }
+      nav { display: none; }
+      .hero h1 { font-size: 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-blob"></div>
+
+  <!-- ═══ HEADER ═══ -->
+  <header>
+    <div class="logo">PISKA VISUALS.</div>
+    <nav>
+      <a href="#projects">Work</a>
+      <a href="#audio">Sound</a>
+      <a href="#gallery">Shots</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <!-- ═══ HERO ═══ -->
+  <main class="hero">
+    <h1>Exploring the <span>Digital Frontier</span> through Multimedia</h1>
+    <p>Hi, I'm a Multimedia Specialist focused on crafting immersive visual and auditory experiences. This is a collection of my latest experiments in motion, sound, and light.</p>
+  </main>
+
+  <div class="container">
+
+    <!-- ─── PROJECTS / VIDEO ─── -->
+    <section id="projects">
+      <div class="section-head">
+        <h2>Motion & Visuals</h2>
+        <div class="line"></div>
+      </div>
+      <div class="project-grid">
+        <div class="card">
+          <div class="video-container">
+            <!-- Menampilkan foto karena file adalah .JPG -->
+            <img src="Foto/IMG_5515.JPG.jpeg"Atmospheric Photography" style="width: 100%; height: 100%; object-fit: cover;">
+          </div>
+          <h3>Pijunbae. Concert Perantara Fest</h3>
+          <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.5rem;">
+            Perantara Fest akan memeriahkan Yogyakarta pada 3 April 2026 di Lapangan Pancasila UGM. Festival musik ini menghadirkan deretan musisi papan atas seperti Sal Priadi, Bernadya, Perunggu, dan Wijaya 80 untuk menghibur para penikmat musik tanah air.
+          </p>
+        </div>
+        <div class="card">
+          <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/iqGAW57EudQ?si=Q6oUl6bW7spJjE__" title="Project Showcase"></iframe>
+          </div>
+          <h3>About You - The 1975</h3>
+          <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.5rem;">
+            Film: 青春18×2 君へと続く道 (Seishun 18×2 Kimi e to Tsudzuku Michi)
+Song: About You by The 1975
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── AUDIO ─── -->
+    <section id="audio">
+      <div class="section-head">
+        <h2>Musik Konser</h2>
+        <div class="line"></div>
+      </div>
+      <div class="card audio-card">
+        <div class="audio-item">
+          <div style="font-size: 1.5rem;">🎹</div>
+          <div style="flex-grow: 1;">
+            <p style="font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Perunggu - Ini Abadi</p>
+            <audio controls>
+              <source src="Song/Perunggu - Ini Abadi (Video Lirik).mp3"audio/mpeg">
+            </audio>
+          </div>
+        </div>
+        <div class="audio-item">
+          <div style="font-size: 1.5rem;">🌊</div>
+          <div style="flex-grow: 1;">
+            <p style="font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Bernadya - Kita Buat Menyenangkan</p>
+            <audio controls>
+              <source src="Song/Bernadya - Kita Buat Menyenangkan (Official Lyric Video).mp3" type="audio/mpeg">
+            </audio>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── GALLERY ─── -->
+    <section id="gallery">
+      <div class="section-head">
+        <h2>Visual Archive</h2>
+        <div class="line"></div>
+      </div>
+      <div class="gallery">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1614850523296-d8c1af93d400?q=80&w=1470&auto=format&fit=crop" alt="Abstract Blue">
+          <div class="gallery-overlay">
+            <h4 style="font-size: 1rem;">Neon Dreams</h4>
+            <p style="font-size: 0.8rem; color: var(--accent-primary);">Digital Art / 2024</p>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?q=80&w=1374&auto=format&fit=crop" alt="Purple Gradient">
+          <div class="gallery-overlay">
+            <h4 style="font-size: 1rem;">Soft Horizons</h4>
+            <p style="font-size: 0.8rem; color: var(--accent-primary);">Gradient Study</p>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=1470&auto=format&fit=crop" alt="Cyberpunk City">
+          <div class="gallery-overlay">
+            <h4 style="font-size: 1rem;">Late Night Hustle</h4>
+            <p style="font-size: 0.8rem; color: var(--accent-primary);">Street Photography</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── ABOUT / INFOGRAPHIC ─── -->
+    <section id="about">
+      <div class="section-head">
+        <h2>Capabilities</h2>
+        <div class="line"></div>
+      </div>
+      <div class="project-grid">
+        <div class="card" style="text-align: center; padding: 2.5rem;">
+          <h4 style="color: var(--accent-primary); font-size: 2rem; margin-bottom: 0.5rem;">95%</h4>
+          <p style="font-weight: 600;">Creative Vision</p>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 1rem;">Translating complex ideas into simple, beautiful digital products.</p>
+        </div>
+        <div class="card" style="text-align: center; padding: 2.5rem;">
+          <h4 style="color: var(--accent-secondary); font-size: 2rem; margin-bottom: 0.5rem;">120+</h4>
+          <p style="font-weight: 600;">Projects Delivered</p>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 1rem;">Ranging from short films to interactive web applications.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <div class="logo" style="margin-bottom: 2rem;">PISKA VISUALS.</div>
+    <div class="socials">
+      <a href="#">Dribbble</a>
+      <a href="#">Instagram</a>
+      <a href="#">YouTube</a>
+      <a href="#">LinkedIn</a>
+    </div>
+    <p class="copyright">© 2024 Your Name. All rights reserved. Created with passion for multimedia.</p>
+  </footer>
+
+</body>
+</html>
